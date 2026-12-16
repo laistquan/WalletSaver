@@ -21,6 +21,7 @@ dependencies {
     ksp("androidx.room:room-compiler:$roomVersion")
     testImplementation("androidx.room:room-testing:$roomVersion")
     androidTestImplementation("androidx.room:room-testing:$roomVersion")
+    androidTestImplementation("androidx.work:work-testing:2.9.1")
 
     //Firebase (Firestore + Auth)
     implementation(platform("com.google.firebase:firebase-bom:33.7.0"))
