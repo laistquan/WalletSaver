@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "165098963840",
+    "project_id": "wallet-saver-1d265",
+    "storage_bucket": "wallet-saver-1d265.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:165098963840:android:5c04d6967d97998e20f765",
+        "android_client_info": {
+          "package_name": "com.isep.walletsaver"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyD-OLVfPx2fboG_t37l4ZS0-8bUJqxRrR0"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
