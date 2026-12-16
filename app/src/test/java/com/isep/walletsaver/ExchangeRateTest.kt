@@ -31,6 +31,39 @@ class ExchangeRateTest {
     }
 
     @Test
+    fun convertAmount_sameCurrency_returnsExactAmountWithoutFallback() = runBlocking {
+        val service = com.isep.walletsaver.data.CurrencyConversionService(
+            apiClient = ExchangeRateApiClient(connectTimeoutMs = 300, readTimeoutMs = 300)
+        )
+
+        val result = service.convertAmount(
+            amount = 24.5,
+            sourceCurrency = "EUR",
+            targetCurrency = "EUR"
+        )
+
+        assertEquals(24.5, result.convertedAmount, 0.0001)
+        assertEquals("24.50 EUR", result.formattedConvertedAmount())
+        assertTrue(!result.isFromCacheOrFallback)
+    }
+
+    @Test
+    fun convertAmount_whenOffline_returnsPositiveValueSafely() = runBlocking {
+        val service = com.isep.walletsaver.data.CurrencyConversionService(
+            apiClient = ExchangeRateApiClient(connectTimeoutMs = 300, readTimeoutMs = 300)
+        )
+
+        val result = service.convertAmount(
+            amount = 100.0,
+            sourceCurrency = "EUR",
+            targetCurrency = "USD"
+        )
+
+        assertTrue(result.convertedAmount > 0.0)
+        assertEquals("USD", result.targetCurrency)
+    }
+
+    @Test
     fun convertFromEur_withUnreachableHost_usesOfflineFallbackWithoutCrashing() = runBlocking {
         val client = ExchangeRateApiClient(connectTimeoutMs = 300, readTimeoutMs = 300)
 
