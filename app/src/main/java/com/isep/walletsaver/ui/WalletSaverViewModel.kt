@@ -7,6 +7,9 @@ import com.isep.walletsaver.data.CurrencyConversionService
 import com.isep.walletsaver.data.local.entity.PendingSyncActionEntity
 import com.isep.walletsaver.data.local.entity.PurchasePostEntity
 import com.isep.walletsaver.data.repository.OfflineFirstPostRepository
+import com.isep.walletsaver.domain.model.PostOutcome
+import com.isep.walletsaver.domain.model.PostVisibility
+import com.isep.walletsaver.domain.model.VoteChoice
 import java.util.Locale
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -19,7 +22,6 @@ import kotlinx.coroutines.launch
 
 /**
  * UI state exposed by WalletSaverViewModel for Jetpack Compose screens.
- * Keeps Room posts, offline sync counters, and currency conversion state ready for UI consumption.
  */
 data class WalletSaverUiState(
     val posts: List<PurchasePostEntity> = emptyList(),
@@ -36,8 +38,8 @@ data class WalletSaverUiState(
 )
 
 /**
- * Integration ViewModel connecting OfflineFirstPostRepository (Room + offline sync queue)
- * and CurrencyConversionService (Frankfurter API + fallback) to the Jetpack Compose UI.
+ * Integration ViewModel bridging OfflineFirstPostRepository and CurrencyConversionService
+ * with Jetpack Compose screens using canonical domain enums.
  */
 class WalletSaverViewModel(
     private val postRepository: OfflineFirstPostRepository,
@@ -56,9 +58,6 @@ class WalletSaverViewModel(
         startObservingData()
     }
 
-    /**
-     * Subscribes to reactive Room flows for posts, total money saved, and pending sync actions.
-     */
     fun startObservingData() {
         observeJob?.cancel()
         observeJob = viewModelScope.launch {
@@ -92,16 +91,13 @@ class WalletSaverViewModel(
         }
     }
 
-    /**
-     * Creates a post offline-first in Room and enqueues it for remote synchronization.
-     */
     fun createPost(
         title: String,
         price: Double,
         purchaseReason: String,
         category: String,
         currency: String = _uiState.value.selectedCurrency,
-        visibility: String = "PUBLIC",
+        visibility: PostVisibility = PostVisibility.PUBLIC,
         deadlineMillis: Long = System.currentTimeMillis() + 86_400_000L,
         draftIdToRemove: String? = null
     ) {
@@ -125,7 +121,7 @@ class WalletSaverViewModel(
                     currency = currency.trim().uppercase(Locale.ROOT),
                     purchaseReason = purchaseReason.trim(),
                     category = category.trim(),
-                    visibility = visibility,
+                    visibility = visibility.name,
                     deadlineAt = deadlineMillis,
                     draftIdToRemove = draftIdToRemove
                 )
@@ -147,18 +143,13 @@ class WalletSaverViewModel(
         }
     }
 
-    /**
-     * Casts a vote ("APPROVE" or "REJECT") locally and enqueues the action for remote sync.
-     */
-    fun castVote(post: PurchasePostEntity, newVote: String) {
-        if (newVote.isBlank()) return
-
+    fun castVote(post: PurchasePostEntity, choice: VoteChoice) {
         viewModelScope.launch {
             _uiState.update { it.copy(errorMessage = null) }
             try {
                 postRepository.castVoteOfflineFirst(
                     post = post,
-                    newVote = newVote.trim().uppercase(Locale.ROOT)
+                    newVote = choice.name
                 )
             } catch (throwable: Throwable) {
                 _uiState.update {
@@ -171,18 +162,14 @@ class WalletSaverViewModel(
         }
     }
 
-    /**
-     * Updates post outcome ("SAVED" or "BOUGHT_ANYWAY") locally and enqueues remote sync.
-     */
-    fun updateOutcome(post: PurchasePostEntity, outcome: String) {
-        if (outcome.isBlank()) return
-
+    fun updateOutcome(post: PurchasePostEntity, outcome: PostOutcome) {
+        if (outcome == PostOutcome.PENDING) return
         viewModelScope.launch {
             _uiState.update { it.copy(errorMessage = null) }
             try {
                 postRepository.updateOutcomeOfflineFirst(
                     post = post,
-                    outcome = outcome.trim().uppercase(Locale.ROOT)
+                    outcome = outcome.name
                 )
             } catch (throwable: Throwable) {
                 _uiState.update {
@@ -195,9 +182,6 @@ class WalletSaverViewModel(
         }
     }
 
-    /**
-     * Converts an amount using CurrencyConversionService without altering original Room values.
-     */
     fun convertCurrency(
         amount: Double,
         sourceCurrency: String = "EUR",
@@ -236,9 +220,6 @@ class WalletSaverViewModel(
         }
     }
 
-    /**
-     * Flushes pending offline actions through the provided remote sender callback.
-     */
     fun flushPendingQueue() {
         viewModelScope.launch {
             _uiState.update { it.copy(isSyncing = true, errorMessage = null, statusBannerMessage = null) }
