@@ -11,11 +11,11 @@ import androidx.compose.runtime.staticCompositionLocalOf
 
 private val LightColorScheme = lightColorScheme(
     primary = LightWalletColors.primary,
-    onPrimary = InkDeep,
+    onPrimary = LightWalletColors.primaryInk,
     secondary = LightWalletColors.coral,
-    onSecondary = InkDeep,
+    onSecondary = LightWalletColors.ink,
     tertiary = LightWalletColors.mint,
-    onTertiary = InkDeep,
+    onTertiary = LightWalletColors.ink,
     background = LightWalletColors.bg,
     onBackground = LightWalletColors.ink,
     surface = LightWalletColors.surface,
@@ -23,15 +23,16 @@ private val LightColorScheme = lightColorScheme(
     surfaceVariant = LightWalletColors.surface2,
     onSurfaceVariant = LightWalletColors.ink2,
     outline = LightWalletColors.line,
+    outlineVariant = LightWalletColors.line2,
 )
 
 private val DarkColorScheme = darkColorScheme(
     primary = DarkWalletColors.primary,
-    onPrimary = InkDeep,
+    onPrimary = DarkWalletColors.primaryInk,
     secondary = DarkWalletColors.coral,
-    onSecondary = InkDeep,
+    onSecondary = DarkWalletColors.ink,
     tertiary = DarkWalletColors.mint,
-    onTertiary = InkDeep,
+    onTertiary = DarkWalletColors.ink,
     background = DarkWalletColors.bg,
     onBackground = DarkWalletColors.ink,
     surface = DarkWalletColors.surface,
@@ -39,6 +40,7 @@ private val DarkColorScheme = darkColorScheme(
     surfaceVariant = DarkWalletColors.surface2,
     onSurfaceVariant = DarkWalletColors.ink2,
     outline = DarkWalletColors.line,
+    outlineVariant = DarkWalletColors.line2,
 )
 
 val LocalWalletColors = staticCompositionLocalOf { LightWalletColors }
