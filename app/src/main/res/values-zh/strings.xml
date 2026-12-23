@@ -19,4 +19,26 @@
     <string name="sign_in_new_here">新来的？</string>
     <string name="sign_in_create_account">创建账号</string>
     <string name="sign_in_footnote" formatted="false">*好吧，97% 不带评判。我们还在努力。</string>
+
+    <!-- Plaza -->
+    <string name="plaza_title">今日诱惑</string>
+    <string name="plaza_greeting">嗨 Mia，今天也温柔点评吧。</string>
+    <string name="plaza_rate">€1 = ¥7.80</string>
+    <string name="plaza_tab_discover">发现</string>
+    <string name="plaza_tab_followed">关注的帖子</string>
+    <string name="plaza_search_hint">搜索标题、用户或氛围…</string>
+    <string name="plaza_notifications">通知</string>
+    <string name="plaza_filter">筛选</string>
+    <string name="plaza_follow">+ 关注</string>
+    <string name="plaza_approve_count">赞成 %1$d</string>
+    <string name="plaza_reject_count">反对 %1$d</string>
+    <string name="plaza_approve_percent">%1$d%% 赞成</string>
+    <string name="plaza_time_hours">%1$d小时</string>
+    <string name="plaza_empty">这里还没有内容，先享受一下钱包还鼓着的时光吧。</string>
+
+    <!-- Bottom navigation -->
+    <string name="nav_plaza">广场</string>
+    <string name="nav_publish">发布</string>
+    <string name="nav_following">关注</string>
+    <string name="nav_profile">我的</string>
 </resources>

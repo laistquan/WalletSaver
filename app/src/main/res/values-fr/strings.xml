@@ -19,4 +19,26 @@
     <string name="sign_in_new_here">Nouveau ici ?</string>
     <string name="sign_in_create_account">Créer un compte</string>
     <string name="sign_in_footnote" formatted="false">*bon, ok, 97 % sans jugement. On travaille dessus.</string>
+
+    <!-- Plaza -->
+    <string name="plaza_title">Les tentations du jour</string>
+    <string name="plaza_greeting">Salut Mia, sois indulgente aujourd\'hui.</string>
+    <string name="plaza_rate">€1 = ¥7,80</string>
+    <string name="plaza_tab_discover">Découvrir</string>
+    <string name="plaza_tab_followed">Posts suivis</string>
+    <string name="plaza_search_hint">Rechercher des titres, des gens, des vibes…</string>
+    <string name="plaza_notifications">Notifications</string>
+    <string name="plaza_filter">Filtrer</string>
+    <string name="plaza_follow">+ Suivre</string>
+    <string name="plaza_approve_count">Approuver %1$d</string>
+    <string name="plaza_reject_count">Rejeter %1$d</string>
+    <string name="plaza_approve_percent">%1$d %% approuvent</string>
+    <string name="plaza_time_hours">%1$d h</string>
+    <string name="plaza_empty">Rien ici pour le moment. Profite bien de ton portefeuille.</string>
+
+    <!-- Bottom navigation -->
+    <string name="nav_plaza">Plaza</string>
+    <string name="nav_publish">Publier</string>
+    <string name="nav_following">Abonnements</string>
+    <string name="nav_profile">Profil</string>
 </resources>
