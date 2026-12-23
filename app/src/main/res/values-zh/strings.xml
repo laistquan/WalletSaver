@@ -36,6 +36,26 @@
     <string name="plaza_time_hours">%1$d小时</string>
     <string name="plaza_empty">这里还没有内容，先享受一下钱包还鼓着的时光吧。</string>
 
+    <!-- Post detail -->
+    <string name="post_detail_back">返回</string>
+    <string name="post_detail_share">分享</string>
+    <string name="post_detail_verdict_title">陪审团裁决</string>
+    <string name="post_detail_time_ago">%1$d小时前</string>
+    <string name="post_detail_time_left">还剩 %1$d 小时 %2$d 分</string>
+    <string name="post_detail_ended">投票已结束</string>
+    <string name="post_detail_verdict_reject">%1$d%% 的人说：放下吧。</string>
+    <string name="post_detail_verdict_approve">%1$d%% 的人说：犒劳一下自己。</string>
+    <string name="post_detail_vote_hint">每人一票，截止前可以改主意。</string>
+    <string name="post_detail_approve">赞成</string>
+    <string name="post_detail_reject">反对</string>
+    <string name="post_detail_comments_count">评论（%1$d）</string>
+    <string name="post_detail_auto_translate">自动翻译</string>
+    <string name="post_detail_translated">译自法语 · 查看原文</string>
+    <string name="post_detail_add_comment">添加评论…</string>
+    <string name="post_detail_send">发送</string>
+    <string name="post_detail_time_minutes">%1$d分钟</string>
+    <string name="post_detail_time_hours">%1$d小时</string>
+
     <!-- Bottom navigation -->
     <string name="nav_plaza">广场</string>
     <string name="nav_publish">发布</string>

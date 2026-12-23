@@ -36,6 +36,26 @@
     <string name="plaza_time_hours">%1$d h</string>
     <string name="plaza_empty">Rien ici pour le moment. Profite bien de ton portefeuille.</string>
 
+    <!-- Post detail -->
+    <string name="post_detail_back">Retour</string>
+    <string name="post_detail_share">Partager</string>
+    <string name="post_detail_verdict_title">Verdict du jury</string>
+    <string name="post_detail_time_ago">il y a %1$d h</string>
+    <string name="post_detail_time_left">%1$d h %2$d min restantes</string>
+    <string name="post_detail_ended">Vote terminé</string>
+    <string name="post_detail_verdict_reject">%1$d %% disent : laisse tomber.</string>
+    <string name="post_detail_verdict_approve">%1$d %% disent : fais-toi plaisir.</string>
+    <string name="post_detail_vote_hint">Un vote par personne. Tu peux changer d\'avis avant la fin.</string>
+    <string name="post_detail_approve">Approuver</string>
+    <string name="post_detail_reject">Rejeter</string>
+    <string name="post_detail_comments_count">Commentaires (%1$d)</string>
+    <string name="post_detail_auto_translate">Traduction auto</string>
+    <string name="post_detail_translated">Traduit du français · Voir l\'original</string>
+    <string name="post_detail_add_comment">Ajouter un commentaire…</string>
+    <string name="post_detail_send">Envoyer</string>
+    <string name="post_detail_time_minutes">%1$d min</string>
+    <string name="post_detail_time_hours">%1$d h</string>
+
     <!-- Bottom navigation -->
     <string name="nav_plaza">Plaza</string>
     <string name="nav_publish">Publier</string>

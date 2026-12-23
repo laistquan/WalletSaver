@@ -36,6 +36,26 @@
     <string name="plaza_time_hours">%1$dh</string>
     <string name="plaza_empty">Nothing here yet. Enjoy your wallet while it lasts.</string>
 
+    <!-- Post detail -->
+    <string name="post_detail_back">Back</string>
+    <string name="post_detail_share">Share</string>
+    <string name="post_detail_verdict_title">Jury\'s verdict</string>
+    <string name="post_detail_time_ago">%1$dh ago</string>
+    <string name="post_detail_time_left">%1$dh %2$dm left</string>
+    <string name="post_detail_ended">Voting ended</string>
+    <string name="post_detail_verdict_reject">%1$d%% say: step away from the cart.</string>
+    <string name="post_detail_verdict_approve">%1$d%% say: treat yourself.</string>
+    <string name="post_detail_vote_hint">One vote each. You can change it until the deadline.</string>
+    <string name="post_detail_approve">Approve</string>
+    <string name="post_detail_reject">Reject</string>
+    <string name="post_detail_comments_count">Comments (%1$d)</string>
+    <string name="post_detail_auto_translate">Auto-translate</string>
+    <string name="post_detail_translated">Translated from French · See original</string>
+    <string name="post_detail_add_comment">Add a comment…</string>
+    <string name="post_detail_send">Send</string>
+    <string name="post_detail_time_minutes">%1$dm</string>
+    <string name="post_detail_time_hours">%1$dh</string>
+
     <!-- Bottom navigation -->
     <string name="nav_plaza">Plaza</string>
     <string name="nav_publish">Publish</string>
