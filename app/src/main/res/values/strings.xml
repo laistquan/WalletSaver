@@ -7,4 +7,16 @@
     <string name="splash_tagline">Friends don\'t let friends impulse-buy.</string>
     <string name="splash_loading">Waking up Penny…</string>
     <string name="splash_footer">Est. 2026 · made with a suspicious amount of €</string>
+
+    <!-- Sign in -->
+    <string name="sign_in_greeting">Welcome back,</string>
+    <string name="sign_in_greeting_accent">shopaholic.</string>
+    <string name="sign_in_subtitle">Log in before your cart logs itself in.</string>
+    <string name="sign_in_email">Email</string>
+    <string name="sign_in_password">Password</string>
+    <string name="sign_in_forgot_password">Forgot password?</string>
+    <string name="sign_in_submit">Let me in</string>
+    <string name="sign_in_new_here">New here?</string>
+    <string name="sign_in_create_account">Create an account</string>
+    <string name="sign_in_footnote" formatted="false">*okay, 97% judgment-free. We\'re working on it.</string>
 </resources>

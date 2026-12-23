@@ -22,9 +22,11 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.isep.walletsaver.R
+import com.isep.walletsaver.ui.theme.WalletSaverTheme
 import com.isep.walletsaver.ui.theme.WalletTheme
 
 @Composable
@@ -103,5 +105,21 @@ fun SplashScreen(modifier: Modifier = Modifier) {
                 .padding(horizontal = 20.dp)
                 .padding(bottom = 24.dp),
         )
+    }
+}
+
+@Preview(name = "Splash - Light", showBackground = true, widthDp = 390, heightDp = 844)
+@Composable
+private fun SplashLightPreview() {
+    WalletSaverTheme(darkTheme = false) {
+        SplashScreen()
+    }
+}
+
+@Preview(name = "Splash - Dark", showBackground = true, widthDp = 390, heightDp = 844)
+@Composable
+private fun SplashDarkPreview() {
+    WalletSaverTheme(darkTheme = true) {
+        SplashScreen()
     }
 }

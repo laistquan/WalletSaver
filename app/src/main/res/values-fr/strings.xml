@@ -1,0 +1,22 @@
+<resources>
+    <string name="app_name">Wallet Saver</string>
+
+    <!-- Splash -->
+    <string name="splash_title">Wallet</string>
+    <string name="splash_title_accent">Saver!</string>
+    <string name="splash_tagline">Les amis ne laissent pas leurs amis acheter sur un coup de tête.</string>
+    <string name="splash_loading">Réveil de Penny…</string>
+    <string name="splash_footer">Est. 2026 · fait avec un montant suspect de €</string>
+
+    <!-- Sign in -->
+    <string name="sign_in_greeting">Bon retour,</string>
+    <string name="sign_in_greeting_accent">accro aux achats.</string>
+    <string name="sign_in_subtitle">Connecte-toi avant que ton panier ne se connecte tout seul.</string>
+    <string name="sign_in_email">E-mail</string>
+    <string name="sign_in_password">Mot de passe</string>
+    <string name="sign_in_forgot_password">Mot de passe oublié ?</string>
+    <string name="sign_in_submit">Laisse-moi entrer</string>
+    <string name="sign_in_new_here">Nouveau ici ?</string>
+    <string name="sign_in_create_account">Créer un compte</string>
+    <string name="sign_in_footnote" formatted="false">*bon, ok, 97 % sans jugement. On travaille dessus.</string>
+</resources>
