@@ -1,11 +1,11 @@
 package com.isep.walletsaver
 
+import android.content.Context
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.compose.runtime.collectAsState
-import androidx.compose.runtime.getValue
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewmodel.compose.viewModel
@@ -34,7 +34,7 @@ class MainActivity : ComponentActivity() {
         setContent {
             WalletSaverTheme {
                 val walletSaverViewModel: WalletSaverViewModel = viewModel(factory = viewModelFactory)
-                val uiState by walletSaverViewModel.uiState.collectAsState()
+                walletSaverViewModel.uiState.collectAsState()
 
                 // Substitua por NavHost raiz quando as rotas da Piste B receberem uiState e callbacks.
                 SplashScreen()
@@ -42,12 +42,12 @@ class MainActivity : ComponentActivity() {
         }
     }
 
-    private fun createWalletSaverViewModel(appContext: android.content.Context): WalletSaverViewModel {
+    private fun createWalletSaverViewModel(appContext: Context): WalletSaverViewModel {
         val database = AppDatabase.getInstance(appContext)
-        // Se OfflineFirstPostRepository exigir DAOs ou CurrencyConversionService,
-        // ajuste os argumentos abaixo conforme o construtor real da classe.
         val repository = OfflineFirstPostRepository(
-            postDao = database.postDao()
+            postDao = database.postDao(),
+            draftDao = database.draftDao(),
+            syncQueueDao = database.syncQueueDao()
         )
         return WalletSaverViewModel(postRepository = repository)
     }
